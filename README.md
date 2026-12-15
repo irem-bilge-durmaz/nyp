@@ -28,4 +28,18 @@
   * **Open/Closed (Açık/Kapalı):** Yeni bir bildirim türü (örneğin SMS) eklemek istediğimizde `CihazYoneticisi` kodunu değiştirmeden sadece yeni sınıf ekleyerek sistemi genişletebiliyoruz.
   * **Interface Segregation (Arayüz Ayrımı):** Cihaz ayarları için `IAyarlanabilir`, bildirimler için `IBildirimServisi` şeklinde ayrı arayüzler kullandık; her sınıf sadece kendi işine yarayanı aldı.
   * **Dependency Inversion (Bağımlılıkların Tersine Çevrilmesi):** `CihazYoneticisi` doğrudan `KonsolBildirimServisi` sınıfına değil, soyut olan `IBildirimServisi` arayüzüne bağımlı yapıldı.
+ 
+
+---
+
+## Hafta 4 — Otomasyon Senaryoları ve Final Sürüm
+
+* **Senaryolar neden `ISenaryo` interface'i üzerinden tasarlandı?**
+  `EvdenCikisSenaryosu` ve `GeceSenaryosu` gibi farklı otomasyonları tek bir çatı altında toplamak için `ISenaryo` arayüzünü oluşturduk. Bu sayede `Program` tarafı hangi senaryonun çalıştığını bilmeden doğrudan arayüz üzerinden senaryoyu uygulayabiliyor ve ileride yeni bir senaryo (örneğin Sabah Senaryosu) eklemek istediğimizde mevcut kodu değiştirmemiz gerekmiyor.
+
+* **Dosya kayıt işlemleri neden ayrı bir sınıfa (`DosyaKayitServisi`) alındı?**
+  Tek Sorumluluk Prensibi (Single Responsibility) gereği cihaz sınıflarının veya `CihazYoneticisi` sınıfının dosya okuma/yazma detaylarıyla uğraşmaması için `DosyaKayitServisi` oluşturuldu. Yapılan işlemler `islem_gecmisi.txt` dosyasının sonuna eklendiği için program kapatılıp tekrar açılsa bile eski kayıtlar korunuyor.
+
+* **Final sürümde hangi hatalı durumlara karşı önlem alındı?**
+  Olmayan cihaz kimliği girilmesi, aynı kimlikle tekrar cihaz eklenmesi, parlaklık (`1–100`) veya sıcaklık (`16–30 °C`) için sınır dışı değer girilmesi, kapalı veya ayarlanamayan bir cihazın ayarlanmaya çalışılması, henüz dosya oluşmamışken işlem geçmişinin görüntülenmesi ve sayı beklenen yerlere harf girilmesi gibi durumlarda programın çökmeden uyarı verip çalışmaya devam etmesi sağlandı.
 
