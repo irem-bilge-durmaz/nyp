@@ -43,3 +43,12 @@
 * **Final sürümde hangi hatalı durumlara karşı önlem alındı?**
   Olmayan cihaz kimliği girilmesi, aynı kimlikle tekrar cihaz eklenmesi, parlaklık (`1–100`) veya sıcaklık (`16–30 °C`) için sınır dışı değer girilmesi, kapalı veya ayarlanamayan bir cihazın ayarlanmaya çalışılması, henüz dosya oluşmamışken işlem geçmişinin görüntülenmesi ve sayı beklenen yerlere harf girilmesi gibi durumlarda programın çökmeden uyarı verip çalışmaya devam etmesi sağlandı.
 
+  ### Final Kontrol Testleri
+Teslim öncesinde aşağıdaki senaryolar konsol üzerinden çalıştırılarak doğrulandı ve `islem_gecmisi.txt` dosyasına kaydedildi:
+1. Salon Lambası açıldı ve parlaklığı `%70` olarak ayarlandı.
+2. Salon Kliması açıldı ve hedef sıcaklığı `22 °C` olarak ayarlandı.
+3. Klimaya sınır dışı değer (`35 °C`) girildiğinde uyarı verildiği ve sıcaklığın `22 °C` olarak korunduğu doğrulandı.
+4. Salon Lambası kapatılıp tekrar açıldığında parlaklığın `%70` olarak kaldığı doğrulandı.
+5. `Evden Çıkış Senaryosu` çalıştırılarak lambaların ve klimanın kapandığı, güvenlik sisteminin açıldığı kontrol edildi.
+6. `7 - Islem Gecmisini Goster` seçeneği ile ve program yeniden başlatılarak kayıtların kalıcı olduğu doğrulandı.
+
